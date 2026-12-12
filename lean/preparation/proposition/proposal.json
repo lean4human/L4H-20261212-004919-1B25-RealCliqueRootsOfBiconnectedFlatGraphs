@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple undirected graph.",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two-vertex-connected means that $G$ has at least three vertices, is connected, and remains connected after deleting any single vertex and its incident edges.",
+      "id": "vertex-biconnectivity",
+      "lean_fragment": "3 ≤ Fintype.card V →\n    (G.Connected ∧ ∀ v : V, (G.induce ({v}ᶜ : Set V)).Connected) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contains no $K_5$, and that every edge belongs to at most two triangles.",
+      "id": "five-clique-exclusion",
+      "lean_fragment": "G.CliqueFree 5 →\n    (∀ u v : V, G.Adj u v →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each edge $\\{u,v\\}\\in E$, the number of vertices adjacent to both $u$ and $v$ is at most two.",
+      "id": "triangles-through-an-edge",
+      "lean_fragment": "(∀ u v : V, G.Adj u v →\n      (Finset.univ.filter (fun w => G.Adj u w ∧ G.Adj v w)).card ≤ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $c_k(G)$ for the number of $k$-vertex cliques, with $c_0(G)=1$, and let $\\omega(G)$ be the size of a largest clique. The ordinary clique polynomial is\n$$C(G,x)=\\sum_{k=0}^{\\omega(G)}c_k(G)x^k.$$",
+      "id": "ordinary-clique-polynomial",
+      "lean_fragment": "Polynomial.aeval z\n        (∑ j ∈ Finset.range (Fintype.card V + 1),\n          Polynomial.C ((G.cliqueFinset j).card : ℤ) * Polynomial.X ^ j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every such graph $G$, every $z\\in\\mathbb{C}$ satisfying $C(G,z)=0$ lies in $\\mathbb{R}$.",
+      "id": "all-complex-zeros-are-real",
+      "lean_fragment": "∀ z : ℂ,\n      Polynomial.aeval z\n        (∑ j ∈ Finset.range (Fintype.card V + 1),\n          Polynomial.C ((G.cliqueFinset j).card : ℤ) * Polynomial.X ^ j) = 0 →\n      z.im = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0940a6ba89f3295a5a8aad822109f2720f99b990",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the universal assertion explicit for finite simple undirected graphs. It counts cliques including the empty clique and tests every complex zero of the resulting ordinary clique polynomial.",
+      "credit": "Hossein Teimoori Faal posed Conjecture Four dot Two on page five of Sums of Polynomials and Clique Roots. The Trureturing refutation of a conjecture in his separate flat graphs paper supplies a twelve-vertex graph with a nonreal zero that also refutes the present conjecture.",
+      "motivation": "Teimoori Faal studied when a clique polynomial has all its zeros on the real line. This conjecture asks whether two-vertex connectivity, the exclusion of five-vertex cliques and a bound of two triangles per edge suffice.",
+      "statement": "Let $G=(V,E)$ be a finite simple undirected graph. Assume that $G$ is two-vertex-connected, contains no $K_5$, and that every edge belongs to at most two triangles. Write $c_k(G)$ for the number of $k$-vertex cliques, with $c_0(G)=1$, and let $\\omega(G)$ be the size of a largest clique. The ordinary clique polynomial is\n$$C(G,x)=\\sum_{k=0}^{\\omega(G)}c_k(G)x^k.$$\nProve or disprove that for every such graph $G$, every $z\\in\\mathbb{C}$ satisfying $C(G,z)=0$ lies in $\\mathbb{R}$.",
+      "title": "Real roots of clique polynomials of biconnected flat graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标将原猜想写成关于所有合格有限简单无向图的全称断言。它把空团计入普通团多项式，并要求该多项式的每个复零点的虚部都为零。",
+      "credit": "Hossein Teimoori Faal 在《多项式之和与团根》第五页提出猜想四点二。Trureturing 在否证同一作者另一篇平坦图论文中的猜想时构造了一个团多项式具有非实零点的十二顶点图，该图也否证本猜想。",
+      "motivation": "Teimoori Faal 研究团多项式何时全为实根。这个猜想询问二连通、无五顶点团以及每条边至多属于两个三角形这三个条件，是否足以保证实根性。",
+      "statement": "设 $G=(V,E)$ 为有限简单无向图。假设 $G$ 是二连通的，不含 $K_5$，且每条边至多属于两个三角形。记 $c_k(G)$ 为 $k$ 顶点团的个数，约定 $c_0(G)=1$，并以 $\\omega(G)$ 表示最大团的顶点数。普通团多项式为\n$$C(G,x)=\\sum_{k=0}^{\\omega(G)}c_k(G)x^k.$$\n证明或否证如下断言：对每个满足上述条件的图 $G$，任何满足 $C(G,z)=0$ 的 $z\\in\\mathbb{C}$ 均属于 $\\mathbb{R}$。",
+      "title": "二连通平坦图的团多项式实根性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004919-1B25-RealCliqueRootsOfBiconnectedFlatGraphs",
+  "review_scope": {
+    "boundary_cases": "The graph order starts at three. Each edge may lie in zero, one or two triangles, and four-vertex cliques are allowed. The empty clique is counted once and degrees above the clique number vanish.",
+    "correspondence": {
+      "conclusion": "Every complex zero of the ordinary clique polynomial is real, formulated by requiring zero imaginary part whenever evaluation vanishes.",
+      "correspondence": "Every source hypothesis has its own Lean premise. Clique counts produce the same ordinary polynomial and evaluation over the complex numbers expresses exactly the original all-real conclusion.",
+      "definitions": "Section Two supplies finite simple undirected graphs, cliques, vertex deletion and the ordinary clique polynomial. The frozen statement spells out standard two-vertex connectivity and counts triangles by common neighbors.",
+      "hypotheses": "The graph has at least three vertices and is connected before and after every single vertex deletion. It has no five-vertex clique and each edge belongs to at most two triangles.",
+      "reviewer": "site-review-z9u-D0kPnwET3BArqklvxJXQWWVGmtomT2R8-9BVFoY",
+      "scope": "The frozen proposition is the complete universal real-root assertion of Conjecture Four dot Two. The paper separately poses an existence question and a classification question, and states a conjecture for a class of chordal graphs.",
+      "source_statement": "The December 2021 first version of Sums of Polynomials and Clique Roots independently poses Conjecture Four dot Two on page five of Section Four."
+    },
+    "dependencies": "The target uses Mathlib for graph connectivity, induced graphs, clique enumeration, integer polynomials and complex evaluation. The cited Trureturing result supplies the known counterexample used in the separate solution file.",
+    "domains": "The finite vertex type and simple graph cover arbitrary finite simple undirected graphs. The clique counts are integers and the evaluation point ranges over all complex numbers.",
+    "nonvacuity": "A complete graph on three vertices satisfies the graph premises. Its clique polynomial is the cube of one plus the variable, so the evaluation antecedent can also hold.",
+    "preparer": "site-publication-0940a6ba89f3295a5a8aad822109f2720f99b990",
+    "reviewer": "site-review-z9u-D0kPnwET3BArqklvxJXQWWVGmtomT2R8-9BVFoY",
+    "source_sha256": "03d808f656a9d031566bf43e39789fc697750b0d214a37cedcbc5bf49bb282f4",
+    "target_digest": "489642296799db4ba56375a9fc9c078c58f4b55117e5457e6ee00e71b1d572a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hossein Teimoori Faal"
+    ],
+    "locator": "Section Four, Conjecture Four dot Two, page five",
+    "path": "README.md",
+    "prior_credit": "Hossein Teimoori Faal posed the conjecture. Trureturing formalized a twelve-vertex graph whose nonreal clique-polynomial zero refutes it.",
+    "revision": "0940a6ba89f3295a5a8aad822109f2720f99b990",
+    "sha256": "03d808f656a9d031566bf43e39789fc697750b0d214a37cedcbc5bf49bb282f4"
+  },
+  "source_digest": "03d808f656a9d031566bf43e39789fc697750b0d214a37cedcbc5bf49bb282f4",
+  "sources": {
+    "README.md": {
+      "sha256": "03d808f656a9d031566bf43e39789fc697750b0d214a37cedcbc5bf49bb282f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    3 ≤ Fintype.card V →\n    (G.Connected ∧ ∀ v : V, (G.induce ({v}ᶜ : Set V)).Connected) →\n    G.CliqueFree 5 →\n    (∀ u v : V, G.Adj u v →\n      (Finset.univ.filter (fun w => G.Adj u w ∧ G.Adj v w)).card ≤ 2) →\n    ∀ z : ℂ,\n      Polynomial.aeval z\n        (∑ j ∈ Finset.range (Fintype.card V + 1),\n          Polynomial.C ((G.cliqueFinset j).card : ℤ) * Polynomial.X ^ j) = 0 →\n      z.im = 0\n",
+    "state": "preparing",
+    "target_digest": "489642296799db4ba56375a9fc9c078c58f4b55117e5457e6ee00e71b1d572a0"
+  },
+  "target_id": "proposition"
+}
