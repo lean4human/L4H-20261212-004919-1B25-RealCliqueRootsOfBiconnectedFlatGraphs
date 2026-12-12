@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The graph type allows small vertex sets. The separate order hypothesis excludes them from the conjecture in agreement with vertex biconnectivity.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "Every graph in this domain is subject to the same real-root conclusion once its connectivity, clique exclusion and edge bound are established.",
+      "definitions": "A Lean simple graph has symmetric, irreflexive adjacency, which represents an undirected edge without loops or multiple edges.",
+      "dependencies": "The graph model and finite type operations come from Mathlib. Representing a finite graph by its adjacency relation preserves its edges and cliques.",
+      "hypotheses": "Finiteness is represented by the finite vertex instance. Equality and adjacency are decidable on finite graphs and the two instances support counting.",
+      "nonvacuity": "The triangle on three vertices is a finite simple undirected graph and satisfies all three graph hypotheses in the source.",
+      "quantifiers": "The source ranges over all finite simple undirected graphs in the stated class. Lean binds an arbitrary finite vertex type and then an arbitrary simple graph on it.",
+      "scope_and_credit": "Page two establishes the graph convention for the whole paper. Conjecture Four dot Two uses this convention when it quantifies over its class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order bound excludes graphs of order zero, one and two and allows the smallest permitted order of three.",
+      "clause": "vertex-biconnectivity",
+      "conclusion": "Two-vertex connectivity occurs as a premise of the real-root assertion. The frozen proposition makes no converse claim about connectivity.",
+      "definitions": "The graph after deleting a vertex is the induced graph on the complement of its singleton. It retains exactly the edges whose two ends survive.",
+      "dependencies": "Mathlib supplies induced subgraphs and graph connectivity. Section Two defines vertex deletion and the source conjecture uses vertex connectivity in its standard sense.",
+      "hypotheses": "The order lower bound, original connectivity and connectivity after every deletion jointly express standard two-vertex connectivity.",
+      "nonvacuity": "Deleting any vertex from a triangle leaves two adjacent vertices, so the lower bound and the two connectivity requirements can hold together.",
+      "quantifiers": "The deletion condition is tested independently for every vertex of each graph. It is conjoined with connectivity of the original graph.",
+      "scope_and_credit": "The term two-connected occurs in Teimoori Faal’s conjecture itself. The nearby proposition additionally requires chordality, which the conjecture leaves unrestricted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Four-vertex cliques are allowed by the exclusion. Excluding five-vertex cliques also rules out larger cliques, which would contain a five-vertex subset.",
+      "clause": "five-clique-exclusion",
+      "conclusion": "A graph must satisfy the five-clique premise to specialize the real-root assertion. This premise introduces no further root condition.",
+      "definitions": "A five-vertex clique consists of five distinct vertices whose pairs are all adjacent. Mathlib clique freeness at five expresses its absence.",
+      "dependencies": "The chosen Mathlib predicate uses the same pairwise adjacency definition of a clique given by the author in Section Two.",
+      "hypotheses": "The five-vertex exclusion is stated in the source and retained explicitly alongside the independently stated bound on triangles through each edge.",
+      "nonvacuity": "The complete graph on four vertices satisfies the exclusion and its edges each lie in two triangles. It also satisfies the connectivity premise.",
+      "quantifiers": "The prohibition covers every five-element vertex subset of each graph. The subsequent edge condition is a separate universal premise.",
+      "scope_and_credit": "The numeral five comes from Conjecture Four dot Two. The preceding Conjecture Four dot One quantifies over connected graphs with no four-vertex clique.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edges with zero, one or two common neighbors satisfy the stated upper bound. Irreflexive adjacency prevents an endpoint from appearing as its own third vertex.",
+      "clause": "triangles-through-an-edge",
+      "conclusion": "The edge bound restricts the graph domain. For every graph meeting all premises the conclusion still covers every complex zero.",
+      "definitions": "A triangle through an edge is determined uniquely by its third vertex. These third vertices are precisely the common neighbors of the two ends.",
+      "dependencies": "Section Two identifies the neighborhood of an edge with the intersection of its endpoints’ neighborhoods. Mathlib finite filtering counts this intersection.",
+      "hypotheses": "The finite filter enumerates each common neighbor once and its cardinality is at most two, as required for each edge in the paper.",
+      "nonvacuity": "A triangle gives one third vertex for each edge. A four-vertex complete graph gives two and satisfies the upper bound with equality.",
+      "quantifiers": "All pairs of vertices are considered, with the bound required when the pair is adjacent. Reversing the ends of the edge repeats the same bound.",
+      "scope_and_credit": "Conjecture Four dot Two supplies the upper bound. The condition imposes no assumption that every triangle has a common neighbor of all three vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty vertex set is the unique zero-clique. All degrees above the largest clique size have coefficient zero, so the longer sum is equal to the author’s sum.",
+      "clause": "ordinary-clique-polynomial",
+      "conclusion": "The polynomial under complex evaluation is the ordinary clique-counting polynomial of Equation Two dot One, with integer coefficients embedded into the complex numbers.",
+      "definitions": "The integer cast and constant polynomial constructor encode the clique count as the corresponding coefficient. Powers of the polynomial variable record the clique sizes.",
+      "dependencies": "The paper gives the finite generating polynomial on page three. Mathlib provides finite clique enumeration, polynomial constants, the polynomial variable and algebra evaluation.",
+      "hypotheses": "The finite vertex type and decidable adjacency provide the finite clique sets. A clique size cannot exceed the order of the graph.",
+      "nonvacuity": "Every graph has the constant coefficient one. For the admissible three-vertex triangle the coefficient counts in successive degrees are one, three, three and one.",
+      "quantifiers": "The coefficient at each nonnegative degree counts the cliques of that size in the chosen graph. The finite sum includes degree zero and the vertex count.",
+      "scope_and_credit": "The ordinary clique polynomial and empty-clique convention are attributed to the definitions used by the author in Section Two. The target adds no modification such as a restricted generating polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonzeros impose no constraint on the imaginary part. Real zeros of any multiplicity are allowed, and each complex zero is tested.",
+      "clause": "all-complex-zeros-are-real",
+      "conclusion": "The target states the positive universal conjecture, with polynomial vanishing implying reality. A single admissible graph with a nonreal zero gives the negative answer.",
+      "definitions": "A complex number lies in the embedded real field exactly when its imaginary part is zero. The paper calls a real polynomial zero a clique root.",
+      "dependencies": "Mathlib complex algebra evaluation and the imaginary-part function express the root test and reality. The registered target imports Mathlib alone.",
+      "hypotheses": "The root implication is evaluated after the graph hypotheses. Its antecedent is vanishing of the ordinary clique polynomial at the chosen complex number.",
+      "nonvacuity": "The admissible triangle has ordinary clique polynomial equal to the cube of one plus the variable, with a real zero at negative one.",
+      "quantifiers": "Every complex number is quantified for each admissible graph. A zero of that graph’s polynomial must have imaginary part zero.",
+      "scope_and_credit": "Teimoori Faal proposed the all-real conclusion. The separate Trureturing refutation uses failure of real-rootedness itself on a graph allowed here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "388dd27b58c00568a5c1541b8f7b766baf52b3ed0e72c7e367a510d900e67b56",
+  "repository": "lean4human/L4H-20261212-004919-1B25-RealCliqueRootsOfBiconnectedFlatGraphs",
+  "reviewer_operation": "site-review-z9u-D0kPnwET3BArqklvxJXQWWVGmtomT2R8-9BVFoY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Two, pages two and three, fixes the graph convention, clique counts, the empty clique and the meaning of a clique root. Section Four, page five, supplies the full graph class and the universal real-root assertion. The frozen manuscript states each assumption and the whole conclusion, and the six Lean anchors account for every substantive part of the conjecture including the polynomial used for evaluation. The numbered existence question, classification question and chordal conjecture on the same page have their own scopes.",
+  "source_digest": "03d808f656a9d031566bf43e39789fc697750b0d214a37cedcbc5bf49bb282f4",
+  "target_id": "proposition"
+}
