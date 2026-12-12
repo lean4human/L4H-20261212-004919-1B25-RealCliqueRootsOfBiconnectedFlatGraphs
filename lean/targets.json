@@ -24,6 +24,30 @@
           "value": "本猜想考察在二连通且无五顶点团的图中，逐边限制所含三角形数是否足以保证普通团多项式全为实根。"
         }
       },
+      "review": {
+        "boundary_cases": "The graph order starts at three. Each edge may lie in zero, one or two triangles, and four-vertex cliques are allowed. The empty clique is counted once and degrees above the clique number vanish.",
+        "correspondence": {
+          "conclusion": "Every complex zero of the ordinary clique polynomial is real, formulated by requiring zero imaginary part whenever evaluation vanishes.",
+          "correspondence": "Every source hypothesis has its own Lean premise. Clique counts produce the same ordinary polynomial and evaluation over the complex numbers expresses exactly the original all-real conclusion.",
+          "definitions": "Section Two supplies finite simple undirected graphs, cliques, vertex deletion and the ordinary clique polynomial. The frozen statement spells out standard two-vertex connectivity and counts triangles by common neighbors.",
+          "hypotheses": "The graph has at least three vertices and is connected before and after every single vertex deletion. It has no five-vertex clique and each edge belongs to at most two triangles.",
+          "reviewer": "site-review-z9u-D0kPnwET3BArqklvxJXQWWVGmtomT2R8-9BVFoY",
+          "scope": "The frozen proposition is the complete universal real-root assertion of Conjecture Four dot Two. The paper separately poses an existence question and a classification question, and states a conjecture for a class of chordal graphs.",
+          "source_statement": "The December 2021 first version of Sums of Polynomials and Clique Roots independently poses Conjecture Four dot Two on page five of Section Four."
+        },
+        "dependencies": "The target uses Mathlib for graph connectivity, induced graphs, clique enumeration, integer polynomials and complex evaluation. The cited Trureturing result supplies the known counterexample used in the separate solution file.",
+        "domains": "The finite vertex type and simple graph cover arbitrary finite simple undirected graphs. The clique counts are integers and the evaluation point ranges over all complex numbers.",
+        "evidence": {
+          "audit_sha256": "4d6ac6dc1a33d3d9ddb147da8de036967a612f7897457b4930eef086f7058f48",
+          "owner_pull_request": 1,
+          "proposal_sha256": "388dd27b58c00568a5c1541b8f7b766baf52b3ed0e72c7e367a510d900e67b56"
+        },
+        "nonvacuity": "A complete graph on three vertices satisfies the graph premises. Its clique polynomial is the cube of one plus the variable, so the evaluation antecedent can also hold.",
+        "preparer": "site-publication-0940a6ba89f3295a5a8aad822109f2720f99b990",
+        "reviewer": "site-review-z9u-D0kPnwET3BArqklvxJXQWWVGmtomT2R8-9BVFoY",
+        "source_sha256": "03d808f656a9d031566bf43e39789fc697750b0d214a37cedcbc5bf49bb282f4",
+        "target_digest": "489642296799db4ba56375a9fc9c078c58f4b55117e5457e6ee00e71b1d572a0"
+      },
       "source": {
         "authors": [
           "Hossein Teimoori Faal"
@@ -34,7 +58,7 @@
         "revision": "0940a6ba89f3295a5a8aad822109f2720f99b990",
         "sha256": "03d808f656a9d031566bf43e39789fc697750b0d214a37cedcbc5bf49bb282f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "489642296799db4ba56375a9fc9c078c58f4b55117e5457e6ee00e71b1d572a0"
     }
   }
