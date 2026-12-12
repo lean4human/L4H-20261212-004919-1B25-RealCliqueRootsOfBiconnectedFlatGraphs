@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004919-1B25-RealCliqueRootsOfBiconnectedFlatGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite simple undirected graph. Assume that $G$ is two-vertex-connected, contains no $K_5$, and that every edge belongs to at most two triangles. Write $c_k(G)$ for the number of $k$-vertex cliques, with $c_0(G)=1$, and let $\\omega(G)$ be the size of a largest clique. The ordinary clique polynomial is\n$$C(G,x)=\\sum_{k=0}^{\\omega(G)}c_k(G)x^k.$$\nProve or disprove that for every such graph $G$, every $z\\in\\mathbb{C}$ satisfying $C(G,z)=0$ lies in $\\mathbb{R}$.",
+          "title": "Real roots of clique polynomials of biconnected flat graphs",
+          "value": "The conjecture asks whether bounding the number of triangles on each edge suffices for real-rootedness in two-vertex-connected graphs with no five-vertex clique."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 为有限简单无向图。假设 $G$ 是二连通的，不含 $K_5$，且每条边至多属于两个三角形。记 $c_k(G)$ 为 $k$ 顶点团的个数，约定 $c_0(G)=1$，并以 $\\omega(G)$ 表示最大团的顶点数。普通团多项式为\n$$C(G,x)=\\sum_{k=0}^{\\omega(G)}c_k(G)x^k.$$\n证明或否证如下断言：对每个满足上述条件的图 $G$，任何满足 $C(G,z)=0$ 的 $z\\in\\mathbb{C}$ 均属于 $\\mathbb{R}$。",
+          "title": "二连通平坦图的团多项式实根性",
+          "value": "本猜想考察在二连通且无五顶点团的图中，逐边限制所含三角形数是否足以保证普通团多项式全为实根。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hossein Teimoori Faal"
+        ],
+        "locator": "Section Four, Conjecture Four dot Two, page five",
+        "path": "README.md",
+        "prior_credit": "Hossein Teimoori Faal posed the conjecture. Trureturing formalized a twelve-vertex graph whose nonreal clique-polynomial zero refutes it.",
+        "revision": "0940a6ba89f3295a5a8aad822109f2720f99b990",
+        "sha256": "03d808f656a9d031566bf43e39789fc697750b0d214a37cedcbc5bf49bb282f4"
+      },
+      "state": "preparing",
+      "target_digest": "489642296799db4ba56375a9fc9c078c58f4b55117e5457e6ee00e71b1d572a0"
+    }
+  }
 }
