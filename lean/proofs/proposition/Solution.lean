@@ -29,14 +29,32 @@ private def R4 : SimpleGraph (Fin 12) where
 
 private instance r4DecidableRel : DecidableRel R4.Adj := inferInstanceAs (DecidableRel r4Adj)
 
-set_option maxRecDepth 100000 in
-private lemma r4_cliqueFree : R4.CliqueFree 5 := by
-  unfold SimpleGraph.CliqueFree
-  decide +kernel
-
 private lemma r4_flat : IsFlat R4 := by
   unfold IsFlat
   decide +kernel
+
+-- An edge in a five-vertex clique would have three common neighbors.
+private lemma r4_cliqueFree : R4.CliqueFree 5 := by
+  intro s hs
+  obtain ⟨hClique, hCard⟩ := hs
+  obtain ⟨u, hu⟩ : s.Nonempty := Finset.card_pos.mp (by omega)
+  have hEraseU : (s.erase u).card = 4 := by
+    rw [Finset.card_erase_of_mem hu, hCard]
+  obtain ⟨v, hvErase⟩ : (s.erase u).Nonempty := Finset.card_pos.mp (by omega)
+  obtain ⟨hvu, hv⟩ := Finset.mem_erase.mp hvErase
+  have huv : R4.Adj u v := hClique hu hv hvu.symm
+  have hEraseV : ((s.erase u).erase v).card = 3 := by
+    rw [Finset.card_erase_of_mem hvErase, hEraseU]
+  have hSubset : (s.erase u).erase v ⊆
+      Finset.univ.filter (fun w => R4.Adj u w ∧ R4.Adj v w) := by
+    intro w hw
+    obtain ⟨hwv, hwErase⟩ := Finset.mem_erase.mp hw
+    obtain ⟨hwu, hws⟩ := Finset.mem_erase.mp hwErase
+    exact Finset.mem_filter.mpr
+      ⟨Finset.mem_univ w, hClique hu hws hwu.symm, hClique hv hws hwv.symm⟩
+  have hLower := Finset.card_le_card hSubset
+  have hUpper := r4_flat u v huv
+  omega
 
 private abbrev cyc : List (Fin 12) := [4, 5, 0, 10, 11, 3, 8, 9, 2, 6, 7, 1]
 
